@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Endless Global Facts Quiz</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body class="gradient-mesh">
+    <!-- SECTION: Floating Decorations -->
+    <div class="floating-shape" style="top:-80px; left:-60px;"></div>
+    <div class="floating-shape" style="bottom:-120px; right:-40px;"></div>
+
+    <main class="page">
+      <!-- SECTION: Header -->
+      <header class="header">
+        <div>
+          <h1 class="title">Endless Global Facts Quiz</h1>
+          <p class="subtitle">
+            Travel the world through a million tiny facts. Six choices, one
+            truth, endless questions.
+          </p>
+        </div>
+        <div class="header-badge shadow-soft">
+          <span class="badge-label">Mode</span>
+          <span class="badge-value">Endless · World Trivia</span>
+        </div>
+      </header>
+
+      <!-- SECTION: Layout -->
+      <section class="layout">
+        <!-- SECTION: Sidebar Stats -->
+        <aside class="panel stats-panel shadow-soft gradient-border">
+          <h2 class="panel-title">Live Stats</h2>
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="stat-label">Score</span>
+              <span class="stat-value" id="score">0</span>
+              <span class="stat-meta">+5 per correct</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Questions</span>
+              <span class="stat-value" id="questions-answered">0</span>
+              <span class="stat-meta">Answered so far</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Correct</span>
+              <span class="stat-value" id="correct-count">0</span>
+              <span class="stat-meta" id="accuracy">0% accuracy</span>
+            </div>
+          </div>
+          <div class="session-controls">
+            <button id="new-session" class="btn btn-secondary" type="button">
+              New Run
+            </button>
+            <button id="end-game" class="btn btn-danger" type="button">
+              End Game
+            </button>
+          </div>
+        </aside>
+
+        <!-- SECTION: Main Quiz Area -->
+        <section class="panel quiz-panel shadow-soft">
+          <header class="quiz-header">
+            <div class="pill" id="region-pill">Global · Random</div>
+            <div class="question-meta">
+              <span id="difficulty-pill" class="pill pill-soft"
+                >Difficulty: Mixed</span
+              >
+              <span id="question-index" class="meta-small">Question #1</span>
+            </div>
+          </header>
+
+          <div class="question-area">
+            <h2 id="question-text" class="question-text">
+              Loading your first world fact…
+            </h2>
+          </div>
+
+          <!-- SECTION: Answer Choices -->
+          <div class="choices" id="choices">
+            <!-- Buttons injected by JS -->
+          </div>
+
+          <!-- SECTION: Feedback / Explanation -->
+          <section class="feedback" id="feedback" aria-live="polite">
+            <p class="feedback-label" id="feedback-label">
+              Pick an answer to reveal the story behind it.
+            </p>
+            <p class="feedback-text" id="feedback-text"></p>
+          </section>
+
+          <!-- SECTION: Bottom Bar -->
+          <footer class="quiz-footer">
+            <button
+              id="next-question"
+              class="btn btn-primary"
+              type="button"
+              disabled
+            >
+              Next Question
+            </button>
+            <span class="progress-note" id="progress-note"
+              >Question will advance after you answer.</span
+            >
+          </footer>
+        </section>
+      </section>
+
+      <!-- SECTION: End Game Summary Modal -->
+      <section
+        class="modal hidden"
+        id="summary-modal"
+        aria-hidden="true"
+        role="dialog"
+        aria-labelledby="summary-title"
+      >
+        <div class="modal-backdrop"></div>
+        <div class="modal-content shadow-dramatic">
+          <header class="modal-header">
+            <h2 id="summary-title">Run Summary</h2>
+            <button
+              class="icon-button"
+              id="close-summary"
+              type="button"
+              aria-label="Close summary"
+            >
+              ×
+            </button>
+          </header>
+          <div class="modal-body">
+            <p id="summary-message" class="summary-message"></p>
+            <dl class="summary-stats">
+              <div>
+                <dt>Total score</dt>
+                <dd id="summary-score">0</dd>
+              </div>
+              <div>
+                <dt>Questions answered</dt>
+                <dd id="summary-questions">0</dd>
+              </div>
+              <div>
+                <dt>Correct answers</dt>
+                <dd id="summary-correct">0</dd>
+              </div>
+              <div>
+                <dt>Accuracy</dt>
+                <dd id="summary-accuracy">0%</dd>
+              </div>
+            </dl>
+          </div>
+          <footer class="modal-footer">
+            <button
+              class="btn btn-secondary"
+              id="summary-continue"
+              type="button"
+            >
+              Continue Quiz
+            </button>
+            <button class="btn btn-primary" id="summary-restart" type="button">
+              Start Fresh Run
+            </button>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
